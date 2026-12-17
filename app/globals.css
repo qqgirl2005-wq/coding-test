@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
+/* 設計原則：乾淨、大字、單一主色（brand）。其他顏色都是中性灰階。 */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --background: #f7f6f2;
+  --surface: #ffffff;
+  --foreground: #15151b;
+  --muted: #6c6c78;
+  --line: #e7e5df;
+  --brand: #3d3df5;
+  --brand-soft: #ececfe;
+  --brand-ink: #ffffff; /* 放在主色上面的文字顏色 */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0e0e13;
+    --surface: #17171f;
+    --foreground: #f1f1f4;
+    --muted: #9b9ba8;
+    --line: #2a2a35;
+    --brand: #8a8aff;
+    --brand-soft: #1f1f3d;
+    --brand-ink: #0e0e13;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  /* 英文數字用 Geist，中文交給系統黑體 */
+  --font-sans: var(--font-geist-sans), "PingFang TC", "Noto Sans TC", "Microsoft JhengHei",
+    system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+
+  /* 轉場：淡入 + 往上滑一點點，不要太花 */
+  --animate-enter: enter 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pop: pop 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--brand-ink);
 }
